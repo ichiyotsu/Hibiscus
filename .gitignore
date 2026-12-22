@@ -1,0 +1,9 @@
+/data/
+/titanic-submission.csv
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+kaggle.json
+.env
+/Hibiscus-Titanic.csv
+/kaggle.json
