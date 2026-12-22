@@ -1,33 +1,9 @@
 # Hibiscus
 
-一个小型表格机器学习项目。用乘客的年龄、船舱等级、票价等做生还预测，提交的不是 App，而是一份 CSV。
+## 运行
 
-## 复现
-
-1. 在 [Kaggle Titanic 数据页](https://www.kaggle.com/competitions/titanic/data) 下载 `train.csv` 和 `test.csv`，放进 `data/`。数据不包含在项目里。
-2. 安装依赖：`python -m pip install -r requirements.txt`
-3. 运行：`python train.py`
-4. 登录 Kaggle、查看赛事规则并加入后，在比赛页通过 **Submit Predictions** 上传 `titanic-submission.csv`。文件包含 418 条预测。
-
-训练脚本在同一组分层五折上比较 10 组配置，随后用全部训练数据训练得分最高的模型。数据预处理在每折的训练部分拟合；测试集只用于生成最后的预测。旧版基线可用 `python baseline.py` 复现。建议使用 Python 3.11 或以上。
-
-此入门脚本由 AI 辅助编写。若公开仓库，只提交代码和说明；不要提交数据、预测文件、账号令牌或密钥。
-
-## 十轮实验
-
-以下是同一组五折验证的对比。因为也用这些折选模型，最高值只是探索性结果，并不代表独立测试准确率或 Kaggle 榜单分数。
-
-```text
-01 | logistic/C=0.3               | 82.3790% | 82.68%, 80.34%, 82.58%, 82.02%, 84.27%
-02 | logistic/C=1.0               | 82.9414% | 82.12%, 81.46%, 83.71%, 83.15%, 84.27%
-03 | logistic/C=3.0               | 83.1655% | 82.68%, 80.90%, 84.27%, 84.27%, 83.71%
-04 | random-forest/depth=4        | 83.0519% | 83.80%, 82.02%, 83.15%, 82.02%, 84.27%
-05 | random-forest/depth=6        | 83.3884% | 84.36%, 83.15%, 82.02%, 83.15%, 84.27%
-06 | random-forest/depth=8        | 84.1730% | 86.03%, 84.27%, 82.02%, 84.27%, 84.27%
-07 | extra-trees/depth=5          | 82.1530% | 83.80%, 82.02%, 80.90%, 82.02%, 82.02%
-08 | extra-trees/depth=8          | 83.2754% | 84.92%, 83.71%, 80.90%, 84.83%, 82.02%
-09 | gradient-boosting/depth=2    | 82.9402% | 83.24%, 82.02%, 82.02%, 82.58%, 84.83%
-10 | rbf-svm/C=2                  | 82.8266% | 84.36%, 82.58%, 80.34%, 84.27%, 82.58%
-```
-
-最佳：深度 8 的随机森林，84.17%；原逻辑回归基线 82.94%。
+- [本机对话（Ollama）](CHAT.md)
+- Titanic 数据：从 [Kaggle](https://www.kaggle.com/competitions/titanic/data) 下载 `train.csv` 与 `test.csv` 并放入 `data/`。
+- 安装依赖：`python -m pip install -r requirements.txt`
+- 训练和预测：`python train.py`
+- 原始基线：`python baseline.py`
