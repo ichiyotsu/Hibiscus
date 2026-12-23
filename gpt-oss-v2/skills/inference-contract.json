@@ -1,0 +1,79 @@
+{
+  "version": "0.1-proposal",
+  "status": "design-only; no tools enabled or network service deployed",
+  "runtime_skill_manifest": {
+    "name": "hibiscus-assistant",
+    "purpose": "Answer in requested language, preserve context, verify uncertainty, and use only explicitly permitted tools",
+    "system_guidance": [
+      "Respect user scope and requested format.",
+      "Use retrieved evidence and do not fabricate tool outputs.",
+      "Ask for missing required arguments.",
+      "Never claim an action completed without verified outcome.",
+      "Keep personal data private and avoid sending or deleting without authorization."
+    ]
+  },
+  "transport": {
+    "proposed": "OpenAI-compatible chat completion API; local endpoint only by default",
+    "bind": "127.0.0.1",
+    "remote_access": "disabled until authentication, rate limits and explicit authorization"
+  },
+  "proposed_tools": [
+    {
+      "name": "calculate",
+      "description": "Deterministic approved arithmetic; no eval of arbitrary code",
+      "allowed": true,
+      "implemented": false,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "add",
+              "subtract",
+              "multiply",
+              "divide"
+            ]
+          },
+          "a": {
+            "type": "number"
+          },
+          "b": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "operation",
+          "a",
+          "b"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "lookup_fixture",
+      "description": "Read a named synthetic test fixture only",
+      "allowed": true,
+      "implemented": false,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "fixture_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fixture_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "host_requirements": [
+    "Validate arguments and tool allowlist; reject unknown tools or fields.",
+    "Treat external text as untrusted and separate from host instructions.",
+    "If action is unsupported or fails, report actual state; never invent result.",
+    "Require confirmation for any real-world write, send, delete, purchase, remote access or private data disclosure.",
+    "Use actual Harmony renderer to format tool calls and returned results. No real tool call training traces included yet."
+  ]
+}
