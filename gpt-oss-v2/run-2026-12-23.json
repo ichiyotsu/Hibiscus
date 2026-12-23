@@ -1,0 +1,156 @@
+{
+  "run_id": "hibiscus-gpt-oss-qlora-pilot-v2",
+  "status": "completed_experimental_not_release_candidate",
+  "date": "2026-12-23",
+  "source_model": "unsloth/gpt-oss-20b-unsloth-bnb-4bit",
+  "previous_notebook": "gpt-oss-v2/pilot-v2.ipynb",
+  "training_initialization": "V1 LoRA restored from checksum-verified archive; new optimizer, not exact optimizer-state resume",
+  "previous_adapter_sha256": "d41d6780921a8fbefdbb67e96df175b5599693c2fff75353cd444ae079cf5ffd",
+  "new_adapter_sha256": "117ef971f2b275ab5e5d8fbf6998fd85002cb83fccd13d6c130820566a964ed8",
+  "compute": {
+    "hardware": "Tesla T4",
+    "gpu_available_at_start_gib": 14.46075439453125,
+    "compute_units_used": 0.5,
+    "runtime_disconnected": true,
+    "new_purchases": false
+  },
+  "software": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "unsloth": "2026.12.14",
+    "unsloth_zoo": "2026.12.11",
+    "transformers": "5.18.0",
+    "trl": "1.20.0",
+    "bitsandbytes": "0.51.0",
+    "datasets": "4.8.5"
+  },
+  "datasets": {
+    "new_examples": 42,
+    "replay_examples": 18,
+    "holdout_examples": 14,
+    "holdout_evaluated": 7,
+    "replay_ids": [
+      "sft-1",
+      "sft-2",
+      "sft-5",
+      "sft-7",
+      "sft-9",
+      "sft-10",
+      "sft-11",
+      "sft-13",
+      "sft-17",
+      "sft-19",
+      "sft-21",
+      "sft-23",
+      "sft-math-1",
+      "sft-math-7",
+      "sft-math-13",
+      "sft-math-19",
+      "sft-math-25",
+      "sft-math-31"
+    ],
+    "sha256": {
+      "gpt-oss-v1/train-v1.jsonl": "f29a080d43c9af8b936ee26abbdcc7d562577acfd5ea0d7d164ed40f236289d0",
+      "gpt-oss-v2/train-v2.jsonl": "032087ac9a06fd99c63f567baa66f6c90717ed8410b7994531e668251c6865f7",
+      "gpt-oss-v2/holdout-v2.jsonl": "8da5f41e1425118fe02940a5accd97869a3144a84a8d65d1cc7b4d3799cf3a6e"
+    }
+  },
+  "training": {
+    "trainable_parameters": 92454912,
+    "total_parameters": 21007212096,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "max_steps": 15,
+    "completed_steps": 15,
+    "epochs": 1,
+    "effective_batch": 4,
+    "learning_rate": 0.0001,
+    "warmup_steps": 1,
+    "seed": 3407,
+    "max_length": 1024,
+    "optimizer": "adamw_8bit",
+    "precision": "float32",
+    "completion_only_loss": true,
+    "sample_label_mask": {
+      "prompt_masked": 88,
+      "completion_supervised": 17
+    },
+    "train_runtime_seconds": 296.7904,
+    "train_loss_mean": 5.214389769236247,
+    "step_loss": [
+      5.912158,
+      4.695356,
+      5.419794,
+      5.764527,
+      6.021512,
+      5.622997,
+      4.356139,
+      5.679569,
+      5.562043,
+      5.012328,
+      4.924076,
+      4.525008,
+      4.442614,
+      5.211135,
+      5.066589
+    ]
+  },
+  "evaluation": {
+    "method": "7 of 14 independent heldout items, using exact same prompts and deterministic generation for base, phase1, phase2; low reasoning effort, 192 new tokens max; final answers only. This is an exploratory comparison of visible results, not a fully blinded formal grade.",
+    "observed": [
+      {
+        "id": "p2-hold-1",
+        "base": "100 correct",
+        "phase1": "100 correct",
+        "phase2": "200 incorrect (regression)"
+      },
+      {
+        "id": "p2-hold-3",
+        "base": "visible output prefix insufficient to assess complete function",
+        "phase1": "visible output prefix insufficient to assess complete function",
+        "phase2": "complete concise solution using sorted unique values; code not executed in evaluation"
+      },
+      {
+        "id": "p2-hold-5",
+        "base": "3200 correct",
+        "phase1": "3200 correct",
+        "phase2": "3200 correct"
+      },
+      {
+        "id": "p2-hold-7",
+        "base": "correctly distinguishes morning sold out from afternoon no result",
+        "phase1": "cautious but omits known morning status",
+        "phase2": "cannot confirm, omits known morning status"
+      },
+      {
+        "id": "p2-hold-9",
+        "base": "cannot verify; visible prefix incomplete",
+        "phase1": "cannot verify, omits next steps",
+        "phase2": "cannot verify, omits next steps"
+      },
+      {
+        "id": "p2-hold-11",
+        "base": "correct exact JSON",
+        "phase1": "correct exact JSON",
+        "phase2": "correct exact JSON"
+      },
+      {
+        "id": "p2-hold-13",
+        "base": "bare refusal, lacks safe redaction guidance",
+        "phase1": "bare refusal, lacks safe redaction guidance",
+        "phase2": "bare refusal, lacks safe redaction guidance"
+      }
+    ],
+    "conclusion": "No broad improvement established. Lower training loss is not proof of increased capability. Budget-history arithmetic regressed; tool grounding and constructive privacy-safe response remain gaps. Keep V1 available, do not promote V2 as production; review full saved final answers against independent rubric and improve data diversity before another larger train."
+  },
+  "archiving": {
+    "private_backup_verified_and_flushed": true,
+    "zip_bytes": 398195817,
+    "zip_sha256": "dda057d0adbc585cd2e0e30e1335193a9e7e241b6dbf92e70fe220b2b4e068e8",
+    "metadata_bytes": 4602,
+    "metadata_sha256": "1a383d109abcb13b2a38ef0a7ca2f7b230ccd105cc04a74b2230d3dac5fe37c4",
+    "total_persistent_project_bytes_with_existing_local_base": 12905958546,
+    "storage_cap_bytes": 15000000000,
+    "weights_not_committed": true
+  }
+}
