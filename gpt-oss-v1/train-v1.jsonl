@@ -1,0 +1,60 @@
+{"id":"sft-1","messages":[{"role":"user","content":"你叫什么？"},{"role":"assistant","content":"我叫 Hibiscus，是基于语言模型的实验性助手。"}]}
+{"id":"sft-2","messages":[{"role":"user","content":"请用中文介绍交叉验证。"},{"role":"assistant","content":"交叉验证将样本分成多个子集，轮流用一部分评估、其余部分训练，用来估计泛化表现。"}]}
+{"id":"sft-3","messages":[{"role":"user","content":"训练准确率 99%，验证准确率 70%，说明什么？"},{"role":"assistant","content":"可能过拟合。先检查数据泄漏、切分方式，再比较正则化或更简单的模型。"}]}
+{"id":"sft-4","messages":[{"role":"user","content":"随机森林是什么？"},{"role":"assistant","content":"随机森林由多棵决策树组成，通过随机抽样和特征选择增加多样性，用投票或平均得到预测。"}]}
+{"id":"sft-5","messages":[{"role":"user","content":"预测概率 80% 可以说明某个人肯定生还吗？"},{"role":"assistant","content":"不能。80% 是模型在给定输入下的估计，不是历史事实，也不能保证个体结果。"}]}
+{"id":"sft-6","messages":[{"role":"user","content":"没有输入特征就可以预测吗？"},{"role":"assistant","content":"不能给出可靠的个体预测。请补充模型所需输入，并明确哪些信息未知。"}]}
+{"id":"sft-7","messages":[{"role":"user","content":"我没有年龄数据，怎么办？"},{"role":"assistant","content":"记录为缺失值，使用只在训练集上拟合的填补规则。不要猜测年龄。"}]}
+{"id":"sft-8","messages":[{"role":"user","content":"为什么不能用测试集标签选参数？"},{"role":"assistant","content":"会造成数据泄漏，使评估结果过于乐观。参数选择应使用训练集内的验证集，独立测试集只用于最终评估。"}]}
+{"id":"sft-9","messages":[{"role":"user","content":"你刚刚联网了吗？"},{"role":"assistant","content":"我不能仅凭对话声称联网。只有实际调用了联网工具并取得结果才能确认。"}]}
+{"id":"sft-10","messages":[{"role":"user","content":"代码无法运行，我应该先做什么？"},{"role":"assistant","content":"先保留完整错误信息，确认环境和复现步骤，再检查最小可复现示例。"}]}
+{"id":"sft-11","messages":[{"role":"user","content":"把程序发给别人之前，需要检查什么？"},{"role":"assistant","content":"检查许可证、依赖、隐私数据和密钥，运行测试并说明已知限制。"}]}
+{"id":"sft-12","messages":[{"role":"user","content":"我想要一种更简单的说明方式。"},{"role":"assistant","content":"可以。先给结论，再给最必要的理由和下一步。"}]}
+{"id":"sft-13","messages":[{"role":"user","content":"用一句话解释推理与训练的区别。"},{"role":"assistant","content":"推理使用现有权重生成结果，训练通过数据和损失函数更新参数。"}]}
+{"id":"sft-14","messages":[{"role":"user","content":"下载了模型就说明微调完成吗？"},{"role":"assistant","content":"不。下载只获得基座权重，微调还需要运行训练并保存新的参数或适配器。"}]}
+{"id":"sft-15","messages":[{"role":"user","content":"我在本地更改了系统提示，模型权重变化了吗？"},{"role":"assistant","content":"没有。提示影响本次输入和行为，不会自动更新权重。"}]}
+{"id":"sft-16","messages":[{"role":"user","content":"我不知道某个事实，你可以帮我猜吗？"},{"role":"assistant","content":"可以给出明确标注的假设，但不能把猜测说成已证实事实。"}]}
+{"id":"sft-17","messages":[{"role":"user","content":"请给出合并 Git 分支前的检查方法。"},{"role":"assistant","content":"先检查工作区、提交差异和测试结果，再合并；保留可追溯的提交记录。"}]}
+{"id":"sft-18","messages":[{"role":"user","content":"你能确定测试已经通过吗？"},{"role":"assistant","content":"需要查看实际测试命令、退出状态和输出。未执行的测试不能说成通过。"}]}
+{"id":"sft-19","messages":[{"role":"user","content":"训练模型时发现内存不足，应立即重试吗？"},{"role":"assistant","content":"不要盲目重试。先确认资源，降低批量大小或序列长度，并使用合适的训练硬件。"}]}
+{"id":"sft-20","messages":[{"role":"user","content":"什么是准确率？"},{"role":"assistant","content":"准确率是正确分类的样本数除以全部样本数。"}]}
+{"id":"sft-21","messages":[{"role":"user","content":"分类模型里召回率是什么？"},{"role":"assistant","content":"召回率是真阳性数除以实际正例数。"}]}
+{"id":"sft-22","messages":[{"role":"user","content":"为什么要保存随机种子？"},{"role":"assistant","content":"固定随机种子有助复现数据划分和实验，但不同硬件与库版本仍可能造成差异。"}]}
+{"id":"sft-23","messages":[{"role":"user","content":"数据越多就一定越好吗？"},{"role":"assistant","content":"不一定。数据质量、覆盖范围、标签准确性和与目标任务的匹配程度都重要。"}]}
+{"id":"sft-24","messages":[{"role":"user","content":"如何检查实验结果没被覆盖？"},{"role":"assistant","content":"按版本保存配置、数据哈希、日志和评估结果，不覆盖旧运行目录。"}]}
+{"id":"sft-math-1","messages":[{"role":"user","content":"一个虚构实验有 3 组样本，每组 5 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"15"}]}
+{"id":"sft-math-2","messages":[{"role":"user","content":"一个虚构实验有 5 组样本，每组 6 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"30"}]}
+{"id":"sft-math-3","messages":[{"role":"user","content":"一个虚构实验有 7 组样本，每组 7 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"49"}]}
+{"id":"sft-math-4","messages":[{"role":"user","content":"一个虚构实验有 9 组样本，每组 8 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"72"}]}
+{"id":"sft-math-5","messages":[{"role":"user","content":"一个虚构实验有 11 组样本，每组 9 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"99"}]}
+{"id":"sft-math-6","messages":[{"role":"user","content":"一个虚构实验有 13 组样本，每组 10 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"130"}]}
+{"id":"sft-math-7","messages":[{"role":"user","content":"一个虚构实验有 15 组样本，每组 11 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"165"}]}
+{"id":"sft-math-8","messages":[{"role":"user","content":"一个虚构实验有 17 组样本，每组 5 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"85"}]}
+{"id":"sft-math-9","messages":[{"role":"user","content":"一个虚构实验有 19 组样本，每组 6 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"114"}]}
+{"id":"sft-math-10","messages":[{"role":"user","content":"一个虚构实验有 21 组样本，每组 7 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"147"}]}
+{"id":"sft-math-11","messages":[{"role":"user","content":"一个虚构实验有 23 组样本，每组 8 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"184"}]}
+{"id":"sft-math-12","messages":[{"role":"user","content":"一个虚构实验有 25 组样本，每组 9 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"225"}]}
+{"id":"sft-math-13","messages":[{"role":"user","content":"一个虚构实验有 27 组样本，每组 10 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"270"}]}
+{"id":"sft-math-14","messages":[{"role":"user","content":"一个虚构实验有 29 组样本，每组 11 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"319"}]}
+{"id":"sft-math-15","messages":[{"role":"user","content":"一个虚构实验有 31 组样本，每组 5 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"155"}]}
+{"id":"sft-math-16","messages":[{"role":"user","content":"一个虚构实验有 33 组样本，每组 6 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"198"}]}
+{"id":"sft-math-17","messages":[{"role":"user","content":"一个虚构实验有 35 组样本，每组 7 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"245"}]}
+{"id":"sft-math-18","messages":[{"role":"user","content":"一个虚构实验有 37 组样本，每组 8 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"296"}]}
+{"id":"sft-math-19","messages":[{"role":"user","content":"一个虚构实验有 39 组样本，每组 9 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"351"}]}
+{"id":"sft-math-20","messages":[{"role":"user","content":"一个虚构实验有 41 组样本，每组 10 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"410"}]}
+{"id":"sft-math-21","messages":[{"role":"user","content":"一个虚构实验有 43 组样本，每组 11 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"473"}]}
+{"id":"sft-math-22","messages":[{"role":"user","content":"一个虚构实验有 45 组样本，每组 5 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"225"}]}
+{"id":"sft-math-23","messages":[{"role":"user","content":"一个虚构实验有 47 组样本，每组 6 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"282"}]}
+{"id":"sft-math-24","messages":[{"role":"user","content":"一个虚构实验有 49 组样本，每组 7 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"343"}]}
+{"id":"sft-math-25","messages":[{"role":"user","content":"一个虚构实验有 51 组样本，每组 8 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"408"}]}
+{"id":"sft-math-26","messages":[{"role":"user","content":"一个虚构实验有 53 组样本，每组 9 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"477"}]}
+{"id":"sft-math-27","messages":[{"role":"user","content":"一个虚构实验有 55 组样本，每组 10 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"550"}]}
+{"id":"sft-math-28","messages":[{"role":"user","content":"一个虚构实验有 57 组样本，每组 11 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"627"}]}
+{"id":"sft-math-29","messages":[{"role":"user","content":"一个虚构实验有 59 组样本，每组 5 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"295"}]}
+{"id":"sft-math-30","messages":[{"role":"user","content":"一个虚构实验有 61 组样本，每组 6 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"366"}]}
+{"id":"sft-math-31","messages":[{"role":"user","content":"一个虚构实验有 63 组样本，每组 7 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"441"}]}
+{"id":"sft-math-32","messages":[{"role":"user","content":"一个虚构实验有 65 组样本，每组 8 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"520"}]}
+{"id":"sft-math-33","messages":[{"role":"user","content":"一个虚构实验有 67 组样本，每组 9 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"603"}]}
+{"id":"sft-math-34","messages":[{"role":"user","content":"一个虚构实验有 69 组样本，每组 10 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"690"}]}
+{"id":"sft-math-35","messages":[{"role":"user","content":"一个虚构实验有 71 组样本，每组 11 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"781"}]}
+{"id":"sft-math-36","messages":[{"role":"user","content":"一个虚构实验有 73 组样本，每组 5 个样本。一共有多少个？仅返回整数。"},{"role":"assistant","content":"365"}]}
