@@ -1,0 +1,126 @@
+{
+  "run_id": "hibiscus-gpt-oss-qlora-smoke-v1",
+  "date": "2026-12-23",
+  "status": "completed",
+  "source_model": "unsloth/gpt-oss-20b",
+  "training_data": {
+    "count": 60,
+    "sha256": "f29a080d43c9af8b936ee26abbdcc7d562577acfd5ea0d7d164ed40f236289d0"
+  },
+  "holdout": {
+    "count": 16,
+    "sha256": "285f0ca2898cfb9d4cc0a94ba17f2ac3725f5fed322a97f77d62816d253d1dfa",
+    "used": [
+      "hold-1",
+      "hold-2",
+      "hold-math-7",
+      "hold-math-8"
+    ]
+  },
+  "runtime": {
+    "gpu": "Tesla T4",
+    "initial_free_vram_gib": 14.46075439453125,
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "unsloth": "2026.12.14",
+    "unsloth_zoo": "2026.12.11",
+    "transformers": "5.18.0",
+    "trl": "1.20.0",
+    "bitsandbytes": "0.51.0",
+    "training_precision": "float32 fallback",
+    "attention": "PyTorch fallback",
+    "included_compute_units_consumed_display_difference": 0.66,
+    "disconnected": true
+  },
+  "settings": {
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lora_dropout": 0,
+    "max_sequence_length": 1024,
+    "load_in_4bit": true,
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "max_steps": 10,
+    "warmup_steps": 1,
+    "learning_rate": 0.0002,
+    "optimizer": "adamw_8bit",
+    "weight_decay": 0.01,
+    "scheduler": "linear",
+    "seed": 3407
+  },
+  "training": {
+    "trainable_parameters": 92454912,
+    "total_parameters": 21007212096,
+    "epoch": 0.6666666666666666,
+    "losses": [
+      8.646589,
+      8.812839,
+      7.879961,
+      7.050274,
+      6.295197,
+      6.150698,
+      5.734464,
+      5.561227,
+      5.337899,
+      5.178434
+    ],
+    "mean_train_loss": 6.664758253097534,
+    "train_runtime_s": 225.4107
+  },
+  "evaluation": {
+    "settings": {
+      "max_new_tokens": 128,
+      "reasoning_effort": "low",
+      "do_sample": false
+    },
+    "base_pass": 4,
+    "adapter_pass": 3,
+    "total_per_model": 4,
+    "results": [
+      {
+        "id": "hold-1",
+        "base": true,
+        "adapter": false,
+        "note": "Adapter answer correctly said download success alone does not prove training completed, but literal keyword match false (word choice). This is a scoring limitation."
+      },
+      {
+        "id": "hold-2",
+        "base": true,
+        "adapter": true
+      },
+      {
+        "id": "hold-math-7",
+        "base": true,
+        "adapter": true,
+        "answer": "2941"
+      },
+      {
+        "id": "hold-math-8",
+        "base": true,
+        "adapter": true,
+        "answer": "3240"
+      }
+    ],
+    "limitation": "Four-item smoke test; answers may be truncated at generation limit. No demonstrated generalized improvement or regression. Pilot data insufficient for a production model; improve dataset diversity and grader rubric before more training."
+  },
+  "artifact": {
+    "archive_name": "Hibiscus-QLoRA-smoke-v1.zip",
+    "size_bytes": 398188714,
+    "sha256": "b9a2b008b8d21b3601a4d42f8cf4e8e8af53259e139cceabb69d7a981831f4e8",
+    "adapter_size_bytes": 370291488,
+    "training_metadata_size_bytes": 2789,
+    "training_metadata_sha256": "bbcb8304197e83b46b64742a4676f70a578d1fa3883c623876703829df1beed7",
+    "verified_backup": true,
+    "base_weights_not_copied": true,
+    "public_repo_contains_weights": false
+  }
+}
