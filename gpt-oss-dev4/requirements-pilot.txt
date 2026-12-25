@@ -1,0 +1,6 @@
+unsloth==2026.12.14
+unsloth_zoo==2026.12.11
+transformers==5.18.0
+trl==1.20.0
+bitsandbytes==0.51.0
+datasets==4.8.5
